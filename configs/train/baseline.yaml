@@ -1,0 +1,21 @@
+# Baseline training hyperparameters.
+# YOLOv8m fine-tuned on foreign RDD2022 data with default augmentation.
+
+model: yolov8m.pt
+epochs: 50
+imgsz: 640
+batch: 16
+patience: 10
+optimizer: AdamW
+lr0: 0.001
+lrf: 0.01
+close_mosaic: 10
+seed: 42
+
+# Augmentation: Ultralytics defaults apply when not specified.
+# Defaults include: mosaic=1.0, hsv_h=0.015, hsv_s=0.7, hsv_v=0.4,
+#   fliplr=0.5, translate=0.1, scale=0.5
+
+# Output location
+project: runs
+name: baseline
