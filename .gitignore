@@ -1,6 +1,6 @@
 # Data (too large for git)
-data/
-runs/
+/data/
+/runs/
 
 # Python
 __pycache__/
@@ -29,3 +29,4 @@ Thumbs.db
 # Weights
 *.pt
 *.onnx
+/datasets/

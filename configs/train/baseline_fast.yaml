@@ -1,0 +1,17 @@
+# Faster baseline for a tight deadline (free Colab T4).
+# Same recipe as baseline.yaml but a smaller model and fewer epochs.
+# If you use this, say so in the report: "YOLOv8s, 30 epochs" instead of "YOLOv8m, 50 epochs".
+
+model: yolov8s.pt
+epochs: 30
+imgsz: 640
+batch: 16
+patience: 10
+optimizer: AdamW
+lr0: 0.001
+lrf: 0.01
+close_mosaic: 10
+seed: 42
+
+project: runs
+name: baseline
