@@ -6,7 +6,7 @@ Same steps from a terminal:
 
 ```bash
 pip install -r requirements.txt
-python scripts/data/download_rdd2022.py --skip_norway          # drop --skip_norway to include Norway (~9.9 GB)
+python scripts/data/download_rdd2022.py --skip_norway          # FigShare, ~13 GB zip; only kept countries are extracted
 python scripts/data/voc_to_yolo.py                             # VOC XML -> YOLO labels + data/processed/index.csv
 python scripts/data/build_foreign_split.py --n_total 10000     # foreign train/val/test (80/10/10)
 python scripts/data/build_us_eval.py --fewshot_pool 500        # U.S. eval set + E3 few-shot pool
