@@ -33,13 +33,13 @@ def _iou(a, b):
 
 def pothole_recall(model, image_dir: Path, label_dir: Path, conf=0.25, iou_thr=0.5,
                    imgsz=640, device=None):
-    images = sorted(p for p in Path(image_dir).iterdir()
-                    if p.suffix.lower() in (".jpg", ".jpeg", ".png"))
     gt_total = matched = pred_total = 0
-    kw = dict(conf=conf, imgsz=imgsz, verbose=False, stream=True)
+    # Pass the folder, not a list of paths: Ultralytics treats a list as ONE batch,
+    # which tried to put all 1000 images on the GPU at once (CUDA OOM).
+    kw = dict(conf=conf, imgsz=imgsz, verbose=False, stream=True, batch=16)
     if device:
         kw["device"] = device
-    for res in model.predict([str(p) for p in images], **kw):
+    for res in model.predict(str(image_dir), **kw):
         h, w = res.orig_shape
         lbl = Path(label_dir) / (Path(res.path).stem + ".txt")
         gts = []
