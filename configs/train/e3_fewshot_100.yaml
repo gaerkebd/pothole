@@ -1,0 +1,17 @@
+# E3: fine-tune the E1 baseline on 100 labeled U.S. images.
+# Model comes from --model <baseline best.pt>. Backbone frozen (first 10 layers)
+# so a small U.S. set adapts the head without wiping out what was learned abroad.
+epochs: 30
+imgsz: 640
+batch: 16
+patience: 10
+optimizer: AdamW
+lr0: 0.0005
+lrf: 0.1
+warmup_epochs: 1
+freeze: 10
+close_mosaic: 5
+seed: 42
+
+project: runs
+name: e3_fewshot_100

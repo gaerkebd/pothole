@@ -1,0 +1,29 @@
+# E2: same recipe as baseline_fast.yaml (YOLOv8s, 30 epochs) with heavier augmentation.
+# Goal: make the detector less tied to the look of the foreign roads
+# (lighting, camera height, color cast, road texture).
+model: yolov8s.pt
+epochs: 30
+imgsz: 640
+batch: 16
+patience: 10
+optimizer: AdamW
+lr0: 0.001
+lrf: 0.01
+close_mosaic: 10
+seed: 42
+
+# Heavier than the Ultralytics defaults (defaults in brackets)
+hsv_h: 0.03        # [0.015] hue shift
+hsv_s: 0.8         # [0.7]   saturation
+hsv_v: 0.6         # [0.4]   brightness, covers glare and shade
+degrees: 5.0       # [0.0]   small camera roll
+translate: 0.2     # [0.1]
+scale: 0.7         # [0.5]   camera height / zoom
+shear: 2.0         # [0.0]
+perspective: 0.0005  # [0.0] dashcam angle
+fliplr: 0.5        # [0.5]
+mosaic: 1.0        # [1.0]
+mixup: 0.15        # [0.0]
+
+project: runs
+name: e2_augmented
