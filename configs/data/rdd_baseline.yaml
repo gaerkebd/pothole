@@ -1,0 +1,17 @@
+# Dataset config for baseline training (foreign images only).
+# Ultralytics resolves paths relative to this file OR uses absolute paths.
+# Adjust 'path' if your data directory is elsewhere (e.g., Google Drive on Colab).
+
+path: ../../data/processed
+
+train: images/train
+val: images/val
+test: images/test
+
+# 4-class road damage taxonomy (RDD2022)
+nc: 4
+names:
+  0: D00_longitudinal_crack
+  1: D10_transverse_crack
+  2: D20_alligator_crack
+  3: D40_pothole
